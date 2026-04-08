@@ -1,0 +1,81 @@
+<div class="flex flex-col h-screen bg-white">
+  <!-- Header with logout and username -->
+  <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Chat IA</h1>
+    <div class="flex items-center gap-4">
+      <span class="text-sm">{{ userName() }}</span>
+      <button
+        (click)="logout()"
+        [disabled]="isLoggingOut()"
+        class="bg-red-600 hover:bg-red-700 disabled:bg-red-900 disabled:opacity-50 px-4 py-2 rounded transition flex items-center gap-2"
+      >
+        @if (isLoggingOut()) {
+          <span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+        }
+        {{ isLoggingOut() ? 'Saindo...' : 'Logout' }}
+      </button>
+    </div>
+  </header>
+
+  <!-- Messages area -->
+  <div class="flex-1 overflow-y-auto p-6 bg-gray-50 space-y-4">
+    @for (message of messages(); track message.id) {
+      <div
+        [class.justify-end]="message.isUser"
+        [class.justify-start]="!message.isUser"
+        class="flex"
+      >
+        <div
+          [class.bg-blue-500]="message.isUser"
+          [class.bg-gray-200]="!message.isUser"
+          [class.text-white]="message.isUser"
+          [class.text-gray-800]="!message.isUser"
+          class="max-w-xs lg:max-w-md xl:max-w-lg px-4 py-2 rounded-lg"
+        >
+          <p class="break-words">{{ message.text }}</p>
+          <span
+            [class.text-blue-100]="message.isUser"
+            [class.text-gray-500]="!message.isUser"
+            class="text-xs mt-1 block"
+          >
+            {{ message.timestamp | date: 'HH:mm' }}
+          </span>
+        </div>
+      </div>
+    }
+
+    @if (isLoading()) {
+      <div class="flex justify-start">
+        <div class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg">
+          <div class="flex gap-1">
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce"></div>
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-2 bg-gray-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Input area -->
+  <div class="border-t border-gray-200 p-4 bg-white">
+    <div class="flex gap-2">
+      <textarea
+        [ngModel]="messageInput()"
+        (ngModelChange)="messageInput.set($event)"
+        (keydown)="onKeyDown($event)"
+        placeholder="Digite sua mensagem..."
+        rows="2"
+        [disabled]="isLoggingOut()"
+        class="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none disabled:bg-gray-100 disabled:opacity-50"
+      ></textarea>
+      <button
+        (click)="sendMessage()"
+        [disabled]="isLoading() || !messageInput().trim() || isLoggingOut()"
+        class="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white px-6 py-2 rounded-lg transition font-semibold"
+      >
+        Enviar
+      </button>
+    </div>
+  </div>
+</div>

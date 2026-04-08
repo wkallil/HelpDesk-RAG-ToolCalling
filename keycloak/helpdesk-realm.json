@@ -1,0 +1,97 @@
+{
+  "realm": "helpdesk",
+  "enabled": true,
+  "displayName": "HelpDesk IA",
+  "loginTheme": "customLogin",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "ROLE_USER",    "description": "Usuário final" },
+      { "name": "ROLE_SUPPORT", "description": "Agente de suporte" },
+      { "name": "ROLE_ADMIN",   "description": "Administrador" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "helpdesk-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost:4200/*",
+        "http://localhost/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200",
+        "http://localhost"
+      ],
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "user1",
+      "email": "user1@helpdesk.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "João",
+      "lastName": "Silva",
+      "credentials": [{ "type": "password", "value": "user123", "temporary": false }],
+      "realmRoles": ["ROLE_USER"]
+    },
+    {
+      "username": "support1",
+      "email": "rivaldo@helpdesk.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Rivaldo",
+      "lastName": "Silva",
+      "credentials": [{ "type": "password", "value": "support123", "temporary": false }],
+      "realmRoles": ["ROLE_SUPPORT"]
+    },
+    {
+      "username": "admin1",
+      "email": "admin@helpdesk.com",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "HelpDesk",
+      "credentials": [{ "type": "password", "value": "admin123", "temporary": false }],
+      "realmRoles": ["ROLE_ADMIN"]
+    }
+  ]
+}

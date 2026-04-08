@@ -1,0 +1,41 @@
+<div class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-600 to-purple-700">
+  <div class="w-96 bg-white rounded-lg shadow-2xl p-8 text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">HelpDesk IA</h1>
+    <p class="text-gray-600 mb-8">Sistema de Chat com IA</p>
+
+    <!-- Loading Spinner -->
+    <div class="flex justify-center mb-8">
+      <div class="animate-spin rounded-full h-16 w-16 border-4 border-blue-200 border-t-blue-600"></div>
+    </div>
+
+    <p class="text-gray-700 mb-6 font-medium">
+      Redirecionando para autenticação Keycloak...
+    </p>
+
+    <!-- Info Box -->
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded mb-6 text-left">
+      <p class="text-sm font-semibold text-gray-800 mb-3">Credenciais de Teste:</p>
+      <ul class="text-sm text-gray-700 space-y-2">
+        <li>👤 <strong>Usuário:</strong> user1 / user123</li>
+        <li>🛠️ <strong>Suporte:</strong> support1 / support123</li>
+        <li>👨‍💼 <strong>Admin:</strong> admin1 / admin123</li>
+      </ul>
+    </div>
+
+    <!-- Fallback Button -->
+    <p class="text-xs text-gray-500 mb-4">
+      Se não redirecionou automaticamente, clique no botão abaixo:
+    </p>
+    <button
+      onclick="window.location.href = 'http://localhost:8080/realms/helpdesk/protocol/openid-connect/auth?client_id=helpdesk-frontend&redirect_uri=http://localhost:4200/callback&response_type=code&scope=openid%20profile%20email'"
+      class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200"
+    >
+      Ir para Login do Keycloak
+    </button>
+
+    <p class="text-xs text-gray-400 mt-6 pt-6 border-t border-gray-200">
+      Você está sendo redirecionado para a página de login personalizada.
+    </p>
+  </div>
+</div>
+
